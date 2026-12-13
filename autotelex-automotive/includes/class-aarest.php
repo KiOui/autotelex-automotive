@@ -207,6 +207,9 @@ if ( ! class_exists( 'AARest' ) ) {
 								'custom_badge' => is_null( $badge_to_set ) ? '' : $badge_to_set,
 							)
 						),
+						// `car_sold` is used for setting the "SOLD" sign on listings. We don't use it (because we use a custom badge for the SOLD indication)
+						// but the property should exist otherwise Automotive does not display the listing. `2` means not sold, `1` means sold.
+						'car_sold' => 2,
 					),
 				)
 			);
@@ -268,7 +271,7 @@ if ( ! class_exists( 'AARest' ) ) {
 								'reason' => 'The post with that Hexon ID does not exist.',
 							)
 						),
-						400
+						200
 					);
 				}
 
@@ -314,6 +317,9 @@ if ( ! class_exists( 'AARest' ) ) {
 
 			$new_meta_data = array(
 				'listing_options' => serialize( $listing_options ),
+				// `car_sold` is used for setting the "SOLD" sign on listings. We don't use it (because we use a custom badge for the SOLD indication)
+				// but the property should exist otherwise Automotive does not display the listing. `2` means not sold, `1` means sold.
+				'car_sold' => 2,
 			);
 
 			$new_post_data = array_filter(
@@ -390,7 +396,7 @@ if ( ! class_exists( 'AARest' ) ) {
 							'reason' => 'The post with that Voertuignr Hexon ID does not exist.',
 						)
 					),
-					400
+					200
 				);
 			}
 

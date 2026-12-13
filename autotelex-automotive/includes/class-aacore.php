@@ -26,7 +26,7 @@ if ( ! class_exists( 'AACore' ) ) {
 		 *
 		 * @var string
 		 */
-		public string $version = '1.0.1';
+		public string $version = '2.3.0';
 
 		/**
 		 * The single instance of the class
